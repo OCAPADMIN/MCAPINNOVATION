@@ -1010,3 +1010,44 @@ footer {
     .feature h3 { font-size:24px; }
     .feature-stack .feature h3 { font-size:22px; }
 }
+
+/* ===== SELECTOR DE IDIOMA ES / EN ===== */
+.lang-switch {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+}
+.lang-switch i { font-style:normal; opacity:.5; }
+.lang-switch button {
+    background:none;
+    border:0;
+    padding:4px 2px;
+    margin:0;
+    color:inherit;
+    font:inherit;
+    letter-spacing:inherit;
+    text-transform:inherit;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+    opacity:.65;
+    transition:.2s;
+}
+.lang-switch button:hover { opacity:1; }
+.lang-switch button.active {
+    opacity:1;
+    font-weight:bold;
+    border-bottom-color:var(--red);
+}
+.topbar .lang-switch button.active { color:#fff; }
+.lang-mobile {
+    display:none;
+    margin-left:auto;
+    margin-right:14px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:var(--ink);
+}
+@media (max-width:580px) {
+    .lang-mobile { display:inline-flex; }
+}
