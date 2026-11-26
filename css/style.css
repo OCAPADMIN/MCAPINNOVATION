@@ -231,7 +231,7 @@ header {
             rgba(10,17,23,.63) 42%,
             rgba(10,17,23,.08) 100%
         ),
-        url('../images/portada.png') center center / cover no-repeat;
+        url('../images/portada0.png') center center / cover no-repeat;
 
 }
 
@@ -251,14 +251,15 @@ header {
     font-weight:bold
 }
 .hero h1 {
-    font-size:clamp(43px,6vw,78px);
+    font-size:clamp(43px,6vw,58px);
     line-height:.99;
     letter-spacing:-.055em;
     margin:24px 0 22px;
     font-weight:600
 }
 .hero h1 em {
-    font-style:normal;
+	 font-size:clamp(43px,6vw,72px);
+        font-style:normal;
     color:#ee514b
 }
 .hero p {
@@ -381,7 +382,7 @@ h2 {
     gap:18px
 }
 .feature {
-    min-height:480px;
+    min-height:600px;
     position:relative;
     overflow:hidden;
     background:#18222a;
@@ -391,19 +392,19 @@ h2 {
     content:"";
     position:absolute;
     inset:0;
-    background:linear-gradient(0deg,rgba(6,12,17,.88),transparent 65%), url('../images/protada2.png') center/cover;
+    background:linear-gradient(0deg,rgba(6,12,17,.88),transparent 65%), url('../images/portada3.png') center/cover;
     transition:transform .6s
 }
 .feature:hover:before {
     transform:scale(1.04)
 }
 .feature.small:before {
-    background:linear-gradient(0deg,rgba(6,12,17,.9),rgba(6,12,17,.05)), url('../images/portada1.jpeg') 70% center/cover;
+    background:linear-gradient(0deg,rgba(6,12,17,.9),rgba(6,12,17,.05)), url('../images/portada5.png') 70% center/cover;
     filter:saturate(.65)
 	
 }
 .feature.small2:before {
-    background:linear-gradient(0deg,rgba(6,12,17,.9),rgba(6,12,17,.05)), url('../images/portada5.png') 70% center/cover;
+    background:linear-gradient(0deg,rgba(6,12,17,.9),rgba(6,12,17,.05)), url('../images/portada4.png') 70% center/cover;
 filter:saturate(.65)}
 .feature .copy {
     position:absolute;
@@ -724,7 +725,7 @@ footer {
                 rgba(10,17,23,.20) 40%,
                 rgba(10,17,23,.85) 100%
             ),
-            url('../images/portada.png') 65% center / cover no-repeat;
+            url('../images/portada0.png') 65% center / cover no-repeat;
 
     }
     .navlinks {
@@ -784,7 +785,7 @@ footer {
                 rgba(10,17,23,.20) 40%,
                 rgba(10,17,23,.85) 100%
             ),
-            url('../images/portada.png') 65% center / cover no-repeat;
+            url('../images/portada0.png') 65% center / cover no-repeat;
 
     }
     .container {
@@ -878,4 +879,68 @@ footer {
         font-size:21px
     }
 
+}
+
+/* HERO ROTATOR — fondo dinámico y encuadre específico para móvil */
+.hero:before {
+    background-image:
+        linear-gradient(90deg, rgba(10,17,23,.92) 0%, rgba(10,17,23,.72) 40%, rgba(10,17,23,.16) 100%),
+        var(--hero-image, url('../images/cover-ecospeed-support.jpg'));
+    background-position: center center, var(--hero-position, center center);
+    background-size: auto, cover;
+    background-repeat: no-repeat, no-repeat;
+    opacity: 1;
+    transition: opacity .55s ease-in-out;
+}
+.hero.is-changing:before { opacity: .08; }
+.hero-content {
+    transition: opacity .35s ease, transform .35s ease;
+}
+.hero-content.is-changing {
+    opacity: .15;
+    transform: translateY(8px);
+}
+.brand {
+    position: relative;
+}
+
+.brand-logo {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    left: auto;
+    bottom: auto;
+    z-index: 20;
+    display: block;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+.brand-logo img {
+    
+	   width: 120px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+       
+}
+@media (max-width:900px) {
+    .hero:before {
+        background-image:
+            linear-gradient(180deg, rgba(10,17,23,.35) 0%, rgba(10,17,23,.26) 38%, rgba(10,17,23,.92) 100%),
+            var(--hero-image, url('../images/cover-ecospeed-support.jpg'));
+        background-position: center center, var(--hero-mobile-position, 70% center);
+        background-size: auto, cover;
+        background-repeat: no-repeat, no-repeat;
+    }
+}
+@media (max-width:580px) {
+    .hero:before {
+        background-image:
+            linear-gradient(180deg, rgba(10,17,23,.28) 0%, rgba(10,17,23,.20) 30%, rgba(10,17,23,.94) 100%),
+            var(--hero-image, url('../images/cover-ecospeed-support.jpg'));
+        background-position: center center, var(--hero-mobile-position, 70% center);
+        background-size: auto, cover;
+        background-repeat: no-repeat, no-repeat;
+    }
 }
