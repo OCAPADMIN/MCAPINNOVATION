@@ -1369,6 +1369,207 @@ html.ck-lock { overflow:hidden; }
 /* deja hueco bajo el pie para que el botón flotante de cookies no tape los enlaces */
 footer { padding-bottom:84px; }
 
+/* ===== POLÍTICA DE COOKIES ===== */
+.legal-note {
+    margin:6px 0 18px;
+    padding:20px 24px;
+    background:var(--pale);
+    border-left:4px solid var(--red);
+    font-size:15px;
+    line-height:1.85;
+    color:var(--ink);
+}
+.cookie-types { list-style:none; padding:0; margin:6px 0 10px; }
+.cookie-types li {
+    margin:0 0 22px;
+    padding-left:20px;
+    border-left:3px solid var(--red);
+}
+.cookie-types li strong { display:block; margin-bottom:6px; color:var(--ink); font-size:16px; }
+.cookie-types li p { margin:0; }
+.table-wrap { overflow-x:auto; margin:8px 0 18px; border:1px solid #dfe3e6; }
+.legal table { width:100%; min-width:680px; border-collapse:collapse; font-size:14px; }
+.legal th {
+    background:var(--dark);
+    color:#fff;
+    text-align:left;
+    padding:13px 16px;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+.legal td {
+    padding:14px 16px;
+    border-top:1px solid #e3e7ea;
+    vertical-align:top;
+    line-height:1.7;
+    color:#3b454c;
+}
+.legal tbody tr:nth-child(even) td { background:var(--pale); }
+.legal td:first-child { font-family:Consolas,Menlo,monospace; color:var(--ink); white-space:nowrap; }
+.legal ol.steps { margin:0 0 16px; padding-left:24px; }
+.legal ol.steps li { margin-bottom:8px; }
+.legal ol.steps li::marker { color:var(--red); font-weight:bold; }
+.legal ol.steps ul { margin:8px 0 4px; }
+details.browser { border:1px solid #dfe3e6; margin:0 0 12px; background:#fff; }
+details.browser summary {
+    padding:16px 20px;
+    font-size:15px;
+    font-weight:bold;
+    color:var(--ink);
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+details.browser summary::-webkit-details-marker { display:none; }
+details.browser summary:after { content:"+"; color:var(--red); font-size:22px; line-height:1; }
+details.browser[open] summary { border-bottom:1px solid #e3e7ea; background:var(--pale); }
+details.browser[open] summary:after { content:"–"; }
+details.browser .browser-body { padding:20px 22px 8px; }
+.legal p a, .legal li a { overflow-wrap:anywhere; }
+@media (max-width:580px) {
+    details.browser .browser-body { padding:16px 16px 4px; }
+    .legal-note { padding:16px 18px; }
+}
+
+/* ===== POLÍTICA DE PRIVACIDAD ===== */
+.data-card { border:1px solid #dfe3e6; margin:0 0 30px; background:#fff; }
+.data-card > h3 {
+    margin:0;
+    padding:17px 24px;
+    background:var(--dark);
+    color:#fff;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    border-left:4px solid var(--red);
+}
+.data-row { padding:22px 24px 8px; border-top:1px solid #e3e7ea; }
+.data-card > h3 + .data-row { border-top:0; }
+.data-row h4 {
+    margin:0 0 12px;
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--red);
+}
+.data-row ul { margin:0 0 16px; }
+.legal ol.alpha { list-style:lower-alpha; margin:8px 0 6px; padding-left:24px; }
+.legal ol.alpha li { margin-bottom:6px; }
+.legal ol.alpha li::marker { color:var(--red); font-weight:bold; }
+@media (max-width:580px) {
+    .data-card > h3 { padding:15px 16px; font-size:12px; }
+    .data-row { padding:18px 16px 6px; }
+}
+
+/* ===== PÁGINA DE CONTACTO ===== */
+.contact-hero { padding:92px 0 82px; }
+.contact-hero .eyebrow { margin-bottom:18px; }
+.contact-hero .lead {
+    max-width:640px;
+    margin:22px 0 32px;
+    font-size:18px;
+    line-height:1.75;
+    color:#cbd1d6;
+}
+.contact-hero .hero-actions { display:flex; flex-wrap:wrap; gap:14px; }
+.contact-section { background:#fff; }
+.contact-grid {
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:30px;
+    align-items:stretch;
+    margin-top:10px;
+}
+.contact-list { display:flex; flex-direction:column; gap:16px; }
+.contact-card {
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:26px 28px;
+    border:1px solid #dfe3e6;
+    background:#fff;
+    color:var(--ink);
+    transition:border-color .2s, transform .2s, box-shadow .2s;
+}
+.contact-card:hover {
+    border-color:var(--red);
+    transform:translateY(-2px);
+    box-shadow:0 14px 34px rgba(11,17,23,.09);
+}
+.contact-card .ic {
+    flex:0 0 52px;
+    width:52px; height:52px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--pale);
+    border-left:3px solid var(--red);
+}
+.contact-card .ic svg { width:22px; height:22px; fill:var(--red); }
+.contact-card .txt { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.contact-card small {
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--red);
+}
+.contact-card strong {
+    font-size:20px;
+    line-height:1.35;
+    letter-spacing:-.01em;
+    font-weight:500;
+    overflow-wrap:anywhere;
+}
+.contact-wa {
+    background:var(--dark);
+    color:#fff;
+    padding:36px 34px 32px;
+    border-top:3px solid var(--red);
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:16px;
+}
+.contact-wa h3 { margin:0; font-size:28px; letter-spacing:-.04em; font-weight:500; }
+.contact-wa p { margin:0; font-size:15px; line-height:1.7; color:#cbd1d6; }
+.qr-box { background:#fff; padding:12px; line-height:0; margin-top:6px; }
+.qr-box .qr { width:176px; height:176px; display:block; }
+.qr-caption { font-size:12px; letter-spacing:.06em; color:#9aa5ad; }
+@media (max-width:900px) {
+    .contact-grid { grid-template-columns:1fr; }
+    .contact-hero { padding:64px 0 54px; }
+}
+@media (max-width:580px) {
+    .contact-hero .lead { font-size:16px; }
+    .contact-hero .hero-actions .button { flex:1 1 100%; }
+    .contact-card { padding:20px 18px; gap:16px; }
+    .contact-card strong { font-size:17px; }
+    .contact-wa { padding:28px 20px 24px; }
+}
+.contact-list .contact-card { flex:1; }
+@media (max-width:900px) { .contact-list .contact-card { flex:none; } }
+
+/* ===== CONTACTO: foto de fondo en la banda superior =====
+   Coloca la imagen en  images/contacto.png  (si no existe, se ve el fondo oscuro) */
+.contact-hero {
+    background-color:var(--dark);
+    background-image:
+        linear-gradient(90deg, var(--dark) 0%, rgba(11,17,23,.92) 34%, rgba(11,17,23,.35) 100%),
+        url('../images/contacto.png');
+    background-repeat:no-repeat, no-repeat;
+    background-position:center, right center;
+    background-size:cover, cover;
+}
+@media (max-width:900px) {
+    .contact-hero {
+        background-image:
+            linear-gradient(180deg, rgba(11,17,23,.88) 0%, rgba(11,17,23,.78) 100%),
+            url('../images/contacto.png');
+        background-position:center, center;
+    }
+}
 
 /* =========================================
    CONOCER MCAP
@@ -1786,8 +1987,6 @@ footer { padding-bottom:84px; }
     }
 
 }
-
-
 /* ===== LOGOS DE FABRICANTES: posición segura en móvil ===== */
 @media (max-width:580px) {
     .brand {
