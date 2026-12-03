@@ -1813,7 +1813,7 @@ p, li { text-wrap:pretty; }
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
-}
+} 
 .mcap-coverage-tags span {
   display: inline-flex;
   align-items: center;
