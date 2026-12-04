@@ -1865,3 +1865,41 @@ p, li { text-wrap:pretty; }
   .mcap-coverage-copy { max-width: 680px; }
   .mcap-coverage-visual img { aspect-ratio: 4 / 3; object-fit: cover; }
 }
+
+/* ===== HERO VIDEO (5 s, mismo degradado oscuro que las portadas) ===== */
+.hero-video {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity .55s ease-in-out;
+    pointer-events: none;
+    background: #101820;
+}
+.hero-video.is-active { opacity: 1; }
+.hero.is-changing .hero-video { opacity: 0; }
+.hero-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+}
+.hero-video:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10,17,23,.92) 0%, rgba(10,17,23,.72) 40%, rgba(10,17,23,.16) 100%);
+}
+.hero-content, .hero-bottom { position: relative; z-index: 2; }
+.hero-bottom { position: absolute; }
+@media (max-width:900px) {
+    .hero-video:after {
+        background: linear-gradient(180deg, rgba(10,17,23,.35) 0%, rgba(10,17,23,.26) 38%, rgba(10,17,23,.92) 100%);
+    }
+}
+@media (max-width:580px) {
+    .hero-video:after {
+        background: linear-gradient(180deg, rgba(10,17,23,.28) 0%, rgba(10,17,23,.20) 30%, rgba(10,17,23,.94) 100%);
+    }
+}

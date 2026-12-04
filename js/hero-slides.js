@@ -27,6 +27,24 @@
       }
      },
     {
+      image: "../images/portada0.png",   // imagen de respaldo si el vídeo no se puede reproducir
+      video: true,                        // usa el <video id="hero-video"> (videos/maquina.mp4)
+      mobilePosition: "center center",
+      eyebrow: "MCAP · Maquinaria en acción",
+      title: "Tecnología que trabaja<br><em>al más alto nivel.</em>",
+      description: "Soluciones de mecanizado de altas prestaciones en funcionamiento real: potencia, precisión y fiabilidad para los procesos de fabricación más exigentes.",
+      en: {
+        eyebrow: "MCAP · Machinery in action",
+        title: "Technology working<br><em>at the highest level.</em>",
+        description: "High-performance machining solutions in real operation: power, precision and reliability for the most demanding manufacturing processes."
+      },
+      pt: {
+        eyebrow: "MCAP · Maquinaria em ação",
+        title: "Tecnologia a trabalhar<br><em>ao mais alto nível.</em>",
+        description: "Soluções de maquinagem de elevado desempenho em funcionamento real: potência, precisão e fiabilidade para os processos de fabrico mais exigentes."
+      }
+    },
+    {
       image: "../images/portada1.png",
       mobilePosition: "15% center",
       eyebrow: "MCAP · Soluciones industriales",
@@ -79,6 +97,31 @@
     }
   ];
 
+  const videoWrap = document.getElementById('hero-video-wrap');
+  const video = document.getElementById('hero-video');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pauseTimer;
+  const videoStart = 0; // segundo desde el que empieza el vídeo
+
+  // Activa el vídeo (desde el segundo 0) o lo apaga según la diapositiva
+  function applyMedia(slide) {
+    if (!videoWrap || !video) return;
+    window.clearTimeout(pauseTimer);
+     if (slide.video && !reduceMotion) {
+    try { video.currentTime = videoStart; } catch (e) {}   // antes: = 0
+      const p = video.play();
+      if (p && p.catch) p.catch(() => videoWrap.classList.remove('is-active'));
+      videoWrap.classList.add('is-active');
+    } else {
+      videoWrap.classList.remove('is-active');
+      pauseTimer = window.setTimeout(() => video.pause(), 700);
+    }
+  if (video) {
+  video.addEventListener('loadedmetadata', () => {
+    if (video.currentTime < videoStart) video.currentTime = videoStart;
+  });
+}
+  }
   let current = 0;
   const changeEveryMs = 5000;
   const fadeMs = 450;
@@ -92,7 +135,7 @@
     eyebrow.textContent = t.eyebrow;
     title.innerHTML = t.title;
     description.textContent = t.description;
-    if (counter) counter.innerHTML = `Innovation beyond machinery&nbsp;&nbsp; / &nbsp;&nbsp;${String(current + 1).padStart(2, '0')}&mdash;04`;
+    if (counter) counter.innerHTML = `Innovation beyond machinery&nbsp;&nbsp; / &nbsp;&nbsp;${String(current + 1).padStart(2, '0')}&mdash;${String(slides.length).padStart(2, '0')}`;
   }
 
   function showSlide(index) {
@@ -104,6 +147,7 @@
       hero.style.setProperty('--hero-image', `url('${slide.image}')`);
       hero.style.setProperty('--hero-mobile-position', slide.mobilePosition || 'center center');
       renderText(slide);
+      applyMedia(slide);
       hero.classList.remove('is-changing');
       content.classList.remove('is-changing');
     }, fadeMs);
@@ -115,6 +159,7 @@
   hero.style.setProperty('--hero-mobile-position', slides[0].mobilePosition || 'center center');
   // Si el idioma guardado no es español, la primera diapositiva ya sale traducida
   renderText(slides[0]);
+  applyMedia(slides[0]);
   // Al pulsar ES / EN / PT se traduce la diapositiva visible sin esperar a la siguiente
   document.addEventListener('mcap:languagechange', () => renderText(slides[current]));
   window.setInterval(() => showSlide((current + 1) % slides.length), changeEveryMs);
