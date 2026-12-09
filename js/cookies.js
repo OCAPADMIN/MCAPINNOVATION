@@ -23,6 +23,80 @@
   var KEY = 'mcap-cookie-consent';
   var VERSION = 1;
   var POLICY_URL = 'politica-cookies.html';
+  var GTM_ID = 'GTM-TDDRW9GW';
+
+  /*
+   * Google Tag Manager is loaded only after the visitor has consented to
+   * analytics or marketing cookies. Consent Mode v2 is initialized as denied
+   * before GTM is requested, then updated with the visitor's choice.
+   * The GA4 Google tag must be configured inside this GTM container.
+   */
+  function ensureGoogleConsentMode() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  }
+
+  function loadGoogleTagManager() {
+    if (window.__mcapGtmLoaded) return;
+    window.__mcapGtmLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    script.onerror = function () { window.__mcapGtmLoaded = false; };
+    document.head.appendChild(script);
+  }
+
+  function clearAnalyticsCookies() {
+    var names = document.cookie ? document.cookie.split(';') : [];
+    var host = window.location.hostname;
+    var domains = [null];
+    if (host && host.indexOf('.') !== -1) {
+      var parts = host.split('.');
+      domains.push('.' + parts.slice(-2).join('.'));
+    }
+    names.forEach(function (item) {
+      var name = item.split('=')[0].trim();
+      if (!/^(_ga($|_)|_gid$|_gat)/.test(name)) return;
+      domains.forEach(function (domain) {
+        var cookie = name + '=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax';
+        if (domain) cookie += '; domain=' + domain;
+        document.cookie = cookie;
+      });
+    });
+  }
+
+  function applyGoogleConsent(consent) {
+    if (!consent) return;
+    window.gtag('consent', 'update', {
+      analytics_storage: consent.analytics ? 'granted' : 'denied',
+      ad_storage: consent.marketing ? 'granted' : 'denied',
+      ad_user_data: consent.marketing ? 'granted' : 'denied',
+      ad_personalization: consent.marketing ? 'granted' : 'denied'
+    });
+    if (consent.analytics || consent.marketing) {
+      loadGoogleTagManager();
+    }
+    if (!consent.analytics) {
+      clearAnalyticsCookies();
+    }
+  }
+
+  // Set denied before any possible Google tag can be loaded.
+  ensureGoogleConsentMode();
+  document.addEventListener('mcap:cookie-consent', function (event) {
+    applyGoogleConsent(event.detail);
+  });
 
   var TXT = {
     es: {
@@ -68,6 +142,12 @@
 
   function lang() {
     var l = window.MCAP_I18N && window.MCAP_I18N.lang;
+    if (!l) {
+      try {
+        l = localStorage.getItem('mcap-lang') ||
+            localStorage.getItem('mcap-language') || 'es';
+      } catch (e) { l = 'es'; }
+    }
     return TXT[l] ? l : 'es';
   }
   function t(k) { return TXT[lang()][k]; }
