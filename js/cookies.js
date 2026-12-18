@@ -48,14 +48,27 @@
   }
 
   function loadGoogleTagManager() {
-    if (window.__mcapGtmLoaded) return;
-    window.__mcapGtmLoaded = true;
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
-    script.onerror = function () { window.__mcapGtmLoaded = false; };
-    document.head.appendChild(script);
-  }
+  if (window.__mcapGtmLoaded) return;
+
+  window.__mcapGtmLoaded = true;
+
+  // Inicialización estándar de Google Tag Manager
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    'gtm.start': new Date().getTime(),
+    event: 'gtm.js'
+  });
+
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+
+  script.onerror = function () {
+    window.__mcapGtmLoaded = false;
+  };
+
+  document.head.appendChild(script);
+}
 
   function clearAnalyticsCookies() {
     var names = document.cookie ? document.cookie.split(';') : [];
