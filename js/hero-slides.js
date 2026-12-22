@@ -13,16 +13,16 @@
       image: "../images/portada0.png",
       mobilePosition: "72% center",
       eyebrow: "MCAP · Innovation Beyond Machinery",
-      title: "Tecnología avanzada para los desafíos de <br><em>la industria.</em>",
+      title: "Centros de mecanizado  <br/>de <strong> alta precisión </strong><br/><em>en España y Portugal</em>",
       description: "MCAP acerca a la industria soluciones de mecanizado de altas prestaciones, con maquinaria de STARRAG y otros fabricantes especializados. Tecnología, capacidad y rendimiento para afrontar los procesos de fabricación más exigentes",
       en: {
         eyebrow: "MCAP · Innovation Beyond Machinery",
-        title: "Advanced technology for the challenges of <br><em>industry.</em>",
+        title: "Advanced technology for the challenges of <br/><em>industry.</em>",
         description: "MCAP brings high-performance machining solutions to industry, with machinery from STARRAG and other specialist manufacturers. Technology, capacity and performance to tackle the most demanding manufacturing processes"
       },
       pt: {
         eyebrow: "MCAP · Innovation Beyond Machinery",
-        title: "Tecnologia avançada para os desafios da <br><em>indústria.</em>",
+        title: "Centros de maquinagem <br/>de <strong>alta precisão</strong><br/><em> em Portugal e Espanha</em>",
         description: "A MCAP leva à indústria soluções de maquinagem de elevado desempenho, com maquinaria da STARRAG e de outros fabricantes especializados. Tecnologia, capacidade e desempenho para enfrentar os processos de fabrico mais exigentes"
       }
      },
