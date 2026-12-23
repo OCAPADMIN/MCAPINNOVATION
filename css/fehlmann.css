@@ -43,12 +43,6 @@
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .vbox{position:relative;aspect-ratio:16/9;background:#111a22;color:#c2cbd2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;letter-spacing:.06em;border-top:3px solid var(--red);overflow:hidden}
 .vbox iframe,.vbox video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.faq details{background:#fff;border:1px solid #dce1e4;margin-bottom:10px;padding:0}
-.faq summary{cursor:pointer;padding:20px 24px;font-weight:bold;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:20px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";color:var(--red);font-size:22px;line-height:1}
-.faq details[open] summary:after{content:"–"}
-.faq details p{margin:0;padding:0 24px 22px;color:var(--muted);font-size:14px;line-height:1.8}
 a[href="https://www.fehlmann.com"] .link {
     color: #008b78;
     transition: color 0.3s ease;
